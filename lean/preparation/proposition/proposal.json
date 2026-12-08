@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $h,q,n,N_q$ be integers with $h,q\\ge 2$, $n\\ge 1$ and $N_q\\ge n+2$.",
+      "id": "parameter_domain",
+      "lean_fragment": "∀ (h q n : ℕ) (N : ℤ), 2 ≤ h → 2 ≤ q → 1 ≤ n → (n : ℤ) + 2 ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c_1<\\cdots<c_q$ be prescribed integers with $c_{i+1}-c_i\\ge N_q$ for $1\\le i<q$.",
+      "id": "prescribed_starts",
+      "lean_fragment": "∀ c : Fin q → ℤ,\n      (∀ i j : Fin q, j.val = i.val + 1 → N ≤ c j - c i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there always exist a finite set $A\\subseteq\\mathbb Z$ such that the following hold for every $x\\in\\mathbb Z$?",
+      "id": "finite_witness_and_sumset",
+      "lean_fragment": "∃ A : Finset ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "[x,x+n]\\subseteq hA\\quad\\Longleftrightarrow\\quad x=c_i\\text{ for some }i\\in\\{1,\\dots,q\\},",
+      "id": "prescribed_full_intervals",
+      "lean_fragment": "∀ x : ℤ, Set.Icc x (x + (n : ℤ)) ⊆ h • (A : Set ℤ) ↔\n          ∃ i : Fin q, x = c i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "[x,x+1]\\subseteq hA\\quad\\Longleftrightarrow\\quad\n[x,x+1]\\subseteq[c_i,c_i+n]\\subseteq hA\\text{ for some }i\\in\\{1,\\dots,q\\}.",
+      "id": "prescribed_unit_intervals",
+      "lean_fragment": "Set.Icc x (x + 1) ⊆ Set.Icc (c i) (c i + (n : ℤ)) ∧\n              Set.Icc (c i) (c i + (n : ℤ)) ⊆ h • (A : Set ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for an affirmative answer with the upper bound $|A|\\le 2q(n+1)$.",
+      "id": "generator_count_estimate",
+      "lean_fragment": "A.card ≤ 2 * q * (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0e75af190fb08c80678f365bbaeb00f1c6b0e568",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition retains both equivalences for all integer starts with a common finite witness and supplies the explicit bound 2q(n+1).",
+      "credit": "Melvyn B. Nathanson asks Problem 15 in arXiv:2605.26425v3, section 5, pages 14–15. His Theorem 7 treats a single interval at h = 2, using 2(n+1) generators in its proof. TrureTuring PR #35015 supplies the full later solution.",
+      "motivation": "Prescribe separated integer intervals inside an h-fold sumset and control every occurrence of two consecutive sums.",
+      "statement": "Does there always exist a finite set $A\\subseteq\\mathbb Z$ such that the following hold for every $x\\in\\mathbb Z$?\n$$\n[x,x+n]\\subseteq hA\\quad\\Longleftrightarrow\\quad x=c_i\\text{ for some }i\\in\\{1,\\dots,q\\},\n$$\n$$\n[x,x+1]\\subseteq hA\\quad\\Longleftrightarrow\\quad\n[x,x+1]\\subseteq[c_i,c_i+n]\\subseteq hA\\text{ for some }i\\in\\{1,\\dots,q\\}.\n$$\nGive an estimate for $|A|$ in terms of $h,q,n,N_q$. The Lean target asks for an affirmative answer with the upper bound $|A|\\le 2q(n+1)$.",
+      "title": "Nathanson’s Problem 15 on prescribed intervals in iterated sumsets"
+    },
+    "zh": {
+      "contribution": "Lean 目标用同一个有限整数集满足两条全称区间等价式，并给出生成元数上界 2q(n+1)。",
+      "credit": "Melvyn B. Nathanson 在 arXiv:2605.26425v3 第 5 节第 14–15 页提出第 15 题。其定理 7 处理二重和集的单区间情形，证明中使用 2(n+1) 个生成元。完整解答见 TrureTuring PR #35015。",
+      "motivation": "在迭代整数和集中实现充分分隔的指定区间，同时控制所有相邻整数对。",
+      "statement": "是否总存在有限集 $A\\subseteq\\mathbb Z$，使得对每个 $x\\in\\mathbb Z$ 都有以下两条等价式？\n$$\n[x,x+n]\\subseteq hA\\quad\\Longleftrightarrow\\quad\n\\text{存在 }i\\in\\{1,\\dots,q\\}\\text{ 使 }x=c_i,\n$$\n$$\n[x,x+1]\\subseteq hA\\quad\\Longleftrightarrow\\quad\n\\text{存在 }i\\in\\{1,\\dots,q\\}\\text{ 使 }[x,x+1]\\subseteq[c_i,c_i+n]\\subseteq hA.\n$$\n请用 $h,q,n,N_q$ 估计 $|A|$。Lean 目标要求证明存在这样的 $A$，并且 $|A|\\le 2q(n+1)$。",
+      "title": "Nathanson 第 15 题：迭代和集中的指定区间"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-045108-CA3B-NathansonPrescribedIntervalsProblem15",
+  "review_scope": {
+    "boundary_cases": "The target includes h=q=2, n=1 and N=n+2, equality in consecutive gaps, negative starts and intervals crossing zero.",
+    "correspondence": {
+      "conclusion": "One finite set has precisely the prescribed length-n starts and precisely the unit subintervals of the prescribed covered intervals, with cardinality at most 2q(n+1).",
+      "correspondence": "The lower bounds let h,q,n be represented by naturals. The source indices 1 through q correspond to Fin q. The two source start variables become independent universal quantifiers over ℤ.",
+      "definitions": "Set.Icc on ℤ is a closed integer interval. Pointwise h • S consists of sums of exactly h choices from S with repetition. Finset ℤ models a finite integer set.",
+      "hypotheses": "h,q ≥ 2, n ≥ 1, N ≥ n + 2, and all q prescribed starts have consecutive gaps at least N.",
+      "reviewer": "site-review-Eq-fQGwUlnYlauZJUbULgNUxUwkNESTRH36Uad3LcxQ",
+      "scope": "The original v3 Problem 15 asks whether the two exact equivalences hold and requests a size estimate. Problem 14 follows at N = n + 2. v1 Problem 8 and v2 Problem 10 are earlier restricted formulations.",
+      "source_statement": "Nathanson, arXiv:2605.26425v3, section 5, pages 14–15, Problem 15."
+    },
+    "dependencies": "The target imports Mathlib pointwise sets, Finset cardinality, and closed intervals. The solution imports the fixed TrureTuring theorem at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871, in D5/S3/Arith/Additive/NathansonProblem15.lean.",
+    "domains": "h,q,n are naturals with the stated lower bounds. N, prescribed starts, test starts and generators are integers.",
+    "nonvacuity": "For any admissible parameters the starts c i = N * i.val pass all gap hypotheses. Prescribed starts force nonempty covered intervals.",
+    "preparer": "site-publication-0e75af190fb08c80678f365bbaeb00f1c6b0e568",
+    "reviewer": "site-review-Eq-fQGwUlnYlauZJUbULgNUxUwkNESTRH36Uad3LcxQ",
+    "source_sha256": "a1545c0581bb9211957b9da9f8906b40ae061589f026505da860a347aa9fd046",
+    "target_digest": "40d47b899db26837b14894895a42da0c75a1fec7a8f41de859915a8da152b484"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melvyn B. Nathanson"
+    ],
+    "locator": "§5, pp. 14–15, Problem 15, both equivalences and the generator-count estimate.",
+    "path": "README.md",
+    "prior_credit": "Nathanson proves the single-interval case for h = 2 in Theorem 7, with 2(n+1) generators in its proof and an arbitrary prescribed isolation distance d ≥ 2 for outside points. Earlier arXiv versions contain restricted precursors. TrureTuring PR #35015 gives a complete signed-radix solution of v3 Problem 15 with |A| ≤ 2q(n+1).",
+    "revision": "0e75af190fb08c80678f365bbaeb00f1c6b0e568",
+    "sha256": "a1545c0581bb9211957b9da9f8906b40ae061589f026505da860a347aa9fd046"
+  },
+  "source_digest": "a1545c0581bb9211957b9da9f8906b40ae061589f026505da860a347aa9fd046",
+  "sources": {
+    "README.md": {
+      "sha256": "a1545c0581bb9211957b9da9f8906b40ae061589f026505da860a347aa9fd046"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Set.Basic\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Order.Interval.Set.Basic\n\nopen scoped Pointwise\n\n/-- Nathanson's Problem 15, with a uniform upper estimate for the generator count.\nPointwise natural scalar multiplication is the sum of exactly `h` terms. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (h q n : ℕ) (N : ℤ), 2 ≤ h → 2 ≤ q → 1 ≤ n → (n : ℤ) + 2 ≤ N →\n    ∀ c : Fin q → ℤ,\n      (∀ i j : Fin q, j.val = i.val + 1 → N ≤ c j - c i) →\n      ∃ A : Finset ℤ,\n        A.card ≤ 2 * q * (n + 1) ∧\n        (∀ x : ℤ, Set.Icc x (x + (n : ℤ)) ⊆ h • (A : Set ℤ) ↔\n          ∃ i : Fin q, x = c i) ∧\n        (∀ x : ℤ, Set.Icc x (x + 1) ⊆ h • (A : Set ℤ) ↔\n          ∃ i : Fin q,\n            Set.Icc x (x + 1) ⊆ Set.Icc (c i) (c i + (n : ℤ)) ∧\n              Set.Icc (c i) (c i + (n : ℤ)) ⊆ h • (A : Set ℤ))\n",
+    "state": "preparing",
+    "target_digest": "40d47b899db26837b14894895a42da0c75a1fec7a8f41de859915a8da152b484"
+  },
+  "target_id": "proposition"
+}

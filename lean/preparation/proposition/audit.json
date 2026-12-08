@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The tuple h = q = 2, n = 1, N = 3 is included, as is equality N = n + 2 for every n.",
+      "clause": "parameter_domain",
+      "conclusion": "The ensuing realization is required for every admissible parameter tuple.",
+      "definitions": "N is the source N_q. Casting h, q and n from naturals gives every integer in their respective source domains.",
+      "dependencies": "The casts and bounds use the standard natural and integer orders.",
+      "hypotheses": "All four inequalities from v3 Problem 15 are explicit.",
+      "nonvacuity": "For any admissible tuple the progression c_i = (i - 1)N gives an admissible input.",
+      "quantifiers": "All four parameters precede the choice of starts and the existential set.",
+      "scope_and_credit": "Nathanson, arXiv:2605.26425v3, section 5, Problem 15, page 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When q = 2 there is one gap. Equality in a gap is allowed and leaves at least one missing integer between intervals.",
+      "clause": "prescribed_starts",
+      "conclusion": "The two equivalences use the same prescribed family c.",
+      "definitions": "An index i : Fin q represents source index i.val + 1.",
+      "dependencies": "Fin q and integer subtraction suffice to express the consecutive gaps.",
+      "hypotheses": "Since N ≥ n + 2 ≥ 3, consecutive gaps imply strict increase. Either representation gives exactly q starts.",
+      "nonvacuity": "The progression c i = N * i.val is admissible, with an arbitrary integer translate.",
+      "quantifiers": "An arbitrary q-tuple of integer starts with all consecutive gaps is quantified before A.",
+      "scope_and_credit": "Problem 15, page 14. Problem 14 is its first-equivalence consequence at N = n + 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first equivalence imposes coverage of each nonempty prescribed interval, which excludes an empty witness.",
+      "clause": "finite_witness_and_sumset",
+      "conclusion": "A simultaneously realizes both interval requirements and the bound.",
+      "definitions": "Finset ℤ gives a finite integer set. The coerced set in h • (A : Set ℤ) uses pointwise nsmul, with exactly h choices and repetitions allowed.",
+      "dependencies": "Mathlib pointwise addition defines h-fold set sums with zero-fold sum {0}. Finset coercion preserves membership.",
+      "hypotheses": "The witness is required for every admissible input. There is no sign constraint on A.",
+      "nonvacuity": "At least two nonempty prescribed intervals must be covered because q ≥ 2 and n ≥ 1.",
+      "quantifiers": "There is one existential A after the inputs, shared by the estimate and both universal equivalences.",
+      "scope_and_credit": "Problem 15, pages 14–15. The source definition of iterated sumsets in section 1 permits repeats.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the clause controls exactly pairs of consecutive integers with the designated starts.",
+      "clause": "prescribed_full_intervals",
+      "conclusion": "All prescribed intervals occur and every full interval with endpoint difference n has a prescribed start.",
+      "definitions": "Set.Icc on ℤ is the closed integer interval, including both x and x + n.",
+      "dependencies": "Integer intervals and pointwise h-fold addition are in the frozen imports.",
+      "hypotheses": "The common assumptions allow every n ≥ 1 and the same prescribed family c.",
+      "nonvacuity": "At any x = c i the right side holds and forces coverage. The reverse direction also applies to every nonprescribed x.",
+      "quantifiers": "The start x ranges over every integer and the right side has an existential index in Fin q.",
+      "scope_and_credit": "Problem 15, page 14. Problem 14 on the same page contains this part alone at the threshold n + 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 containment means equality of the two unit intervals. The smallest permitted gap still prevents a unit interval spanning distinct prescribed intervals.",
+      "clause": "prescribed_unit_intervals",
+      "conclusion": "A pair of consecutive integers in hA lies in one prescribed interval that is itself contained in hA, and any such pair is in hA.",
+      "definitions": "Set.Icc x (x + 1) is the two-point integer interval. The chained source inclusion is two subset relations.",
+      "dependencies": "The Lean right side retains both inclusions explicitly.",
+      "hypotheses": "The two inclusions refer to the same A and start family as the first equivalence.",
+      "nonvacuity": "Each prescribed interval has a unit subinterval since n ≥ 1, and the first equivalence ensures that interval is covered.",
+      "quantifiers": "The source c prime is an independently quantified integer, written x in the second universal clause. The two inclusions share the same existential index.",
+      "scope_and_credit": "Problem 15, pages 14–15. v1 Problem 8 and v2 Problem 10 were restricted to h = 2 and interval endpoint differences at least two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At h = q = 2, n = 1, N = 3 the bound is 8. The source allows a bound without optimization.",
+      "clause": "generator_count_estimate",
+      "conclusion": "The source asks to compute or estimate |A|. The uniform explicit upper bound answers the estimate alternative, with constant dependence on h and N.",
+      "definitions": "Finset.card counts distinct integer generators. Each prescribed interval contains n + 1 integers.",
+      "dependencies": "At the fixed TrureTuring theorem, A is the image of two generator labels per prescribed point. Finset.card_image_le proves the bound.",
+      "hypotheses": "The bound holds with N = n + 2 and for arbitrarily large gaps and arbitrary signed starts.",
+      "nonvacuity": "Coverage in the first equivalence forces A to be nonempty.",
+      "quantifiers": "The estimate holds uniformly in h, q, n and N on the very same A as both equivalences.",
+      "scope_and_credit": "The size question is Nathanson’s on page 15. The complete estimate and formal solution are due to the later TrureTuring contribution in PR #35015. Nathanson’s Theorem 7 covers one interval at h = 2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9c2c8e9a021360bd42dfc9ccad81f9724565c157085b3d5f266aa742506507a8",
+  "repository": "lean4human/L4H-20261208-045108-CA3B-NathansonPrescribedIntervalsProblem15",
+  "reviewer_operation": "site-review-Eq-fQGwUlnYlauZJUbULgNUxUwkNESTRH36Uad3LcxQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v3 manuscript poses one existential finite integer set under the original parameter and gap conditions. Its first universal equivalence fixes all length-n starts. Its second universal equivalence retains the two inclusions for every unit interval, with the same index and witness. The requested cardinal estimate is supplied by 2q(n+1) for that witness. The source describes this full scope as Problem 15. Theorem 7 gives the earlier written h=2 single-interval construction. The later fixed TrureTuring declaration and its exact adapter were independently compiled against the frozen Target.lean on Lean 4.35.0.",
+  "source_digest": "a1545c0581bb9211957b9da9f8906b40ae061589f026505da860a347aa9fd046",
+  "target_id": "proposition"
+}
