@@ -24,6 +24,30 @@
           "value": "此题判定一个有限集的迭代和集能否实现任意一族充分分隔的指定区间，同时控制其中每一对相邻整数。集合大小上界与这些区间的具体位置无关。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes h=q=2, n=1 and N=n+2, equality in consecutive gaps, negative starts and intervals crossing zero.",
+        "correspondence": {
+          "conclusion": "One finite set has precisely the prescribed length-n starts and precisely the unit subintervals of the prescribed covered intervals, with cardinality at most 2q(n+1).",
+          "correspondence": "The lower bounds let h,q,n be represented by naturals. The source indices 1 through q correspond to Fin q. The two source start variables become independent universal quantifiers over ℤ.",
+          "definitions": "Set.Icc on ℤ is a closed integer interval. Pointwise h • S consists of sums of exactly h choices from S with repetition. Finset ℤ models a finite integer set.",
+          "hypotheses": "h,q ≥ 2, n ≥ 1, N ≥ n + 2, and all q prescribed starts have consecutive gaps at least N.",
+          "reviewer": "site-review-Eq-fQGwUlnYlauZJUbULgNUxUwkNESTRH36Uad3LcxQ",
+          "scope": "The original v3 Problem 15 asks whether the two exact equivalences hold and requests a size estimate. Problem 14 follows at N = n + 2. v1 Problem 8 and v2 Problem 10 are earlier restricted formulations.",
+          "source_statement": "Nathanson, arXiv:2605.26425v3, section 5, pages 14–15, Problem 15."
+        },
+        "dependencies": "The target imports Mathlib pointwise sets, Finset cardinality, and closed intervals. The solution imports the fixed TrureTuring theorem at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871, in D5/S3/Arith/Additive/NathansonProblem15.lean.",
+        "domains": "h,q,n are naturals with the stated lower bounds. N, prescribed starts, test starts and generators are integers.",
+        "evidence": {
+          "audit_sha256": "49b7ab73043a49ea076abbe064e267a80c9b6a56ece82c6cd9df9e947acfe4d3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9c2c8e9a021360bd42dfc9ccad81f9724565c157085b3d5f266aa742506507a8"
+        },
+        "nonvacuity": "For any admissible parameters the starts c i = N * i.val pass all gap hypotheses. Prescribed starts force nonempty covered intervals.",
+        "preparer": "site-publication-0e75af190fb08c80678f365bbaeb00f1c6b0e568",
+        "reviewer": "site-review-Eq-fQGwUlnYlauZJUbULgNUxUwkNESTRH36Uad3LcxQ",
+        "source_sha256": "a1545c0581bb9211957b9da9f8906b40ae061589f026505da860a347aa9fd046",
+        "target_digest": "40d47b899db26837b14894895a42da0c75a1fec7a8f41de859915a8da152b484"
+      },
       "source": {
         "authors": [
           "Melvyn B. Nathanson"
@@ -34,7 +58,7 @@
         "revision": "0e75af190fb08c80678f365bbaeb00f1c6b0e568",
         "sha256": "a1545c0581bb9211957b9da9f8906b40ae061589f026505da860a347aa9fd046"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "40d47b899db26837b14894895a42da0c75a1fec7a8f41de859915a8da152b484"
     }
   }
