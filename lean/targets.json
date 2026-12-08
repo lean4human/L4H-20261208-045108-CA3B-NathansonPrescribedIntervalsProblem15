@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-045108-CA3B-NathansonPrescribedIntervalsProblem15",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there always exist a finite set $A\\subseteq\\mathbb Z$ such that the following hold for every $x\\in\\mathbb Z$?\n$$\n[x,x+n]\\subseteq hA\\quad\\Longleftrightarrow\\quad x=c_i\\text{ for some }i\\in\\{1,\\dots,q\\},\n$$\n$$\n[x,x+1]\\subseteq hA\\quad\\Longleftrightarrow\\quad\n[x,x+1]\\subseteq[c_i,c_i+n]\\subseteq hA\\text{ for some }i\\in\\{1,\\dots,q\\}.\n$$\nGive an estimate for $|A|$ in terms of $h,q,n,N_q$. The Lean target asks for an affirmative answer with the upper bound $|A|\\le 2q(n+1)$.",
+          "title": "Nathanson’s Problem 15 on prescribed intervals in iterated sumsets",
+          "value": "This determines whether one finite iterated sumset can realize an arbitrary family of well-separated prescribed intervals while controlling every pair of consecutive integers in it. The bound controls the number of generators independently of where the intervals lie."
+        },
+        "zh": {
+          "statement": "是否总存在有限集 $A\\subseteq\\mathbb Z$，使得对每个 $x\\in\\mathbb Z$ 都有以下两条等价式？\n$$\n[x,x+n]\\subseteq hA\\quad\\Longleftrightarrow\\quad\n\\text{存在 }i\\in\\{1,\\dots,q\\}\\text{ 使 }x=c_i,\n$$\n$$\n[x,x+1]\\subseteq hA\\quad\\Longleftrightarrow\\quad\n\\text{存在 }i\\in\\{1,\\dots,q\\}\\text{ 使 }[x,x+1]\\subseteq[c_i,c_i+n]\\subseteq hA.\n$$\n请用 $h,q,n,N_q$ 估计 $|A|$。Lean 目标要求证明存在这样的 $A$，并且 $|A|\\le 2q(n+1)$。",
+          "title": "Nathanson 第 15 题：迭代和集中的指定区间",
+          "value": "此题判定一个有限集的迭代和集能否实现任意一族充分分隔的指定区间，同时控制其中每一对相邻整数。集合大小上界与这些区间的具体位置无关。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melvyn B. Nathanson"
+        ],
+        "locator": "§5, pp. 14–15, Problem 15, both equivalences and the generator-count estimate.",
+        "path": "README.md",
+        "prior_credit": "Nathanson proves the single-interval case for h = 2 in Theorem 7, with 2(n+1) generators in its proof and an arbitrary prescribed isolation distance d ≥ 2 for outside points. Earlier arXiv versions contain restricted precursors. TrureTuring PR #35015 gives a complete signed-radix solution of v3 Problem 15 with |A| ≤ 2q(n+1).",
+        "revision": "0e75af190fb08c80678f365bbaeb00f1c6b0e568",
+        "sha256": "a1545c0581bb9211957b9da9f8906b40ae061589f026505da860a347aa9fd046"
+      },
+      "state": "preparing",
+      "target_digest": "40d47b899db26837b14894895a42da0c75a1fec7a8f41de859915a8da152b484"
+    }
+  }
 }
